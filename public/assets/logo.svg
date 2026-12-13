@@ -1,0 +1,11 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار معهد القاهرة العالي">
+  <defs>
+    <linearGradient id="chi-g1" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/><stop offset=".55" stop-color="#4F46E5"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 3.5 42 10v13.2C42 34.6 34.4 42.6 24 45.5 13.6 42.6 6 34.6 6 23.2V10L24 3.5Z" fill="url(#chi-g1)"/>
+  <path d="M24 7.4 38.2 12.5v10.7c0 9.3-5.9 15.9-14.2 18.5-8.3-2.6-14.2-9.2-14.2-18.5V12.5L24 7.4Z" stroke="rgba(255,255,255,.55)" stroke-width="1.1" fill="none"/>
+  <text x="24" y="28" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">CHI</text>
+  <circle cx="24" cy="34.6" r="2.1" fill="rgba(255,255,255,.85)"/>
+</svg>
