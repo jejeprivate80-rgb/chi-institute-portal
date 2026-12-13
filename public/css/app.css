@@ -508,3 +508,30 @@ footer.foot{padding:22px 0 34px;color:var(--muted-2);font-size:11.5px;text-align
 /* stat cards: scale sits next to the number so the line under it stays short */
 .stat .value small{font-size:14px;font-weight:700;color:var(--muted-2);margin-inline-start:6px}
 @media(max-width:430px){.stat .value small{font-size:12.5px}}
+
+/* ---------- timetable ---------- */
+.day-card{margin-bottom:14px}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.day-head h2{margin:0;font-size:16px}
+.day-list{display:grid;gap:8px}
+.tt-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.66);border:1px solid var(--line)}
+.tt-time{flex:none;font-size:12px;font-weight:700;color:var(--brand);min-width:96px}
+.tt-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tt-meta{font-size:11.5px;color:var(--muted-2);display:flex;flex-wrap:wrap;gap:5px}
+.tt-admin{display:grid;gap:10px}
+.tt-row{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(4,minmax(120px,1fr)) auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.tt-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tt-name b{font-size:13px}
+.tt-name .mono{font-size:11px;color:var(--muted-2)}
+.tt-field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tt-field > span{font-size:11px;color:var(--muted-2);font-weight:700}
+.tt-field select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(15,23,42,.12);background:#fff;font-family:inherit;font-size:12.5px;color:var(--ink)}
+.tt-actions{display:flex;gap:6px}
+.tt-clear{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0 10px;border-bottom:1px solid var(--line-2)}
+@media(max-width:900px){
+  .tt-row{grid-template-columns:1fr 1fr;gap:8px}
+  .tt-name{grid-column:1 / -1}
+  .tt-actions{grid-column:1 / -1}
+  .tt-item{flex-direction:column;gap:6px}
+  .tt-time{min-width:0}
+}

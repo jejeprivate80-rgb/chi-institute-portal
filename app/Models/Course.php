@@ -18,6 +18,8 @@ class Course extends Model
 
     public function department(): BelongsTo { return $this->belongsTo(Department::class); }
     public function doctor(): BelongsTo { return $this->belongsTo(User::class, 'doctor_id'); }
+
+    public function schedules(): HasMany { return $this->hasMany(CourseSchedule::class); }
     public function assistant(): BelongsTo { return $this->belongsTo(User::class, 'assistant_id'); }
     public function enrollments(): HasMany { return $this->hasMany(Enrollment::class); }
     public function sheets(): HasMany { return $this->hasMany(Sheet::class); }

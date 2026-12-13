@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\InstallController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TimetableController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -61,12 +62,14 @@ Route::middleware(['auth', 'password.set'])->group(function () {
         Route::post('/sheet/{sheet}/submit', [StudentController::class, 'submitSheet'])->name('sheet.submit');
         Route::get('/attendance', [StudentController::class, 'attendance'])->name('attendance');
         Route::get('/transcript', [StudentController::class, 'transcript'])->name('transcript');
+        Route::get('/timetable', [TimetableController::class, 'student'])->name('timetable');
     });
 
     // ---- doctor ----
     Route::middleware('role:doctor')->prefix('doctor')->name('doctor.')->group(function () {
         Route::get('/', [DoctorController::class, 'dashboard'])->name('dashboard');
         Route::get('/courses', [DoctorController::class, 'courses'])->name('courses');
+        Route::get('/schedule', [TimetableController::class, 'doctor'])->name('schedule');
         Route::get('/course/{course}', [DoctorController::class, 'course'])->name('course');
         Route::post('/course/{course}/students', [DoctorController::class, 'addStudent'])->name('course.students.add');
         Route::delete('/course/{course}/students/{student}', [DoctorController::class, 'removeStudent'])->name('course.students.remove');
@@ -96,6 +99,10 @@ Route::middleware(['auth', 'password.set'])->group(function () {
         Route::post('/users/{user}', [AdminController::class, 'updateUser'])->name('users.update');
         Route::post('/users/{user}/toggle', [AdminController::class, 'toggleUser'])->name('users.toggle');
         Route::post('/users/{user}/reset', [AdminController::class, 'resetPassword'])->name('users.reset');
+        Route::get('/timetable', [TimetableController::class, 'admin'])->name('timetable');
+        Route::post('/timetable/generate', [TimetableController::class, 'generate'])->name('timetable.generate');
+        Route::post('/timetable/{course}', [TimetableController::class, 'save'])->name('timetable.save');
+        Route::delete('/timetable/{course}', [TimetableController::class, 'clear'])->name('timetable.clear');
         Route::get('/courses', [AdminController::class, 'courses'])->name('courses');
         Route::post('/courses/{course}/assign', [AdminController::class, 'assignCourse'])->name('courses.assign');
     });

@@ -7,20 +7,24 @@
           ['route' => 'admin.applications', 'label' => 'طلبات الترشيح', 'icon' => 'shield'],
           ['route' => 'admin.users', 'label' => 'الحسابات', 'icon' => 'users'],
           ['route' => 'admin.courses', 'label' => 'المقررات', 'icon' => 'book'],
+          ['route' => 'admin.timetable', 'label' => 'الجدول', 'icon' => 'calendar'],
       ],
       'doctor' => [
           ['route' => 'doctor.dashboard', 'label' => 'الرئيسية', 'icon' => 'home'],
           ['route' => 'doctor.courses', 'label' => 'مقرراتي', 'icon' => 'book'],
+          ['route' => 'doctor.schedule', 'label' => 'جدولي', 'icon' => 'calendar'],
       ],
       'assistant' => [
           ['route' => 'assistant.dashboard', 'label' => 'الرئيسية', 'icon' => 'home'],
           ['route' => 'assistant.courses', 'label' => 'مقرراتي', 'icon' => 'book'],
+          ['route' => 'doctor.schedule', 'label' => 'جدولي', 'icon' => 'calendar'],
       ],
       default => [
           ['route' => 'student.dashboard', 'label' => 'الرئيسية', 'icon' => 'home'],
           ['route' => 'student.courses', 'label' => 'المقررات والتسجيل', 'icon' => 'layers'],
           ['route' => 'student.attendance', 'label' => 'الحضور', 'icon' => 'check'],
           ['route' => 'student.transcript', 'label' => 'النتائج', 'icon' => 'chart'],
+          ['route' => 'student.timetable', 'label' => 'الجدول', 'icon' => 'calendar'],
       ],
   };
 @endphp
