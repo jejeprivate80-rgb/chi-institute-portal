@@ -63,7 +63,7 @@
           @if ($row)
             <form method="post" action="{{ route('admin.timetable.clear', $course) }}" class="tt-clear" data-confirm="حذف موعد {{ $course->name_ar }}؟">
               @csrf @method('delete')
-              <span class="pill ok">{{ \App\Models\CourseSchedule::dayName((int) $row->day) }} · <bdi>{{ $row->slot->label ?? '' }}</bdi> · {{ $row->room->name ?? '' }}</span>
+              <span class="pill ok">{{ \App\Models\CourseSchedule::dayName((int) $row->day) }} · {{ "\u{2066}".($row->slot->label ?? "")."\u{2069}" }} · {{ $row->room->name ?? '' }}</span>
               <button class="btn btn-sm btn-ghost" type="submit">حذف الموعد</button>
             </form>
           @endif

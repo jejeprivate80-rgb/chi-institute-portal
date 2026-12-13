@@ -21,7 +21,7 @@
         <div class="day-list">
           @foreach ($rows as $row)
             <div class="tt-item">
-              <div class="tt-time num"><bdi>{{ $row->slot->label ?? '—' }}</bdi></div>
+              <div class="tt-time num">{{ "\u{2066}".($row->slot->label ?? "—")."\u{2069}" }}</div>
               <div class="tt-body">
                 <b>{{ $row->course->name_ar }}</b>
                 <span class="tt-meta">
