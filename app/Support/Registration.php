@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Course;
+use App\Models\CourseSchedule;
 use App\Models\Enrollment;
 use App\Models\User;
 
@@ -71,6 +72,20 @@ class Registration
 
         if ($course->credits > $this->remainingCredits($semester)) {
             return 'تسجيل هذا المقرر يتجاوز الحد الأقصى ' . config('chi.max_credit_hours') . ' ساعة معتمدة.';
+        }
+
+        // timetable clash with a course the student already holds this semester
+        $mine = Enrollment::where('student_id', $this->student->id)
+            ->where('status', 'enrolled')->where('semester', $semester)->pluck('course_id');
+        $mySlots = CourseSchedule::with('course')
+            ->whereIn('course_id', $mine)->get();
+        foreach (CourseSchedule::where('course_id', $course->id)->get() as $slot) {
+            foreach ($mySlots as $mineSlot) {
+                if ($mineSlot->day === $slot->day && $mineSlot->time_slot_id === $slot->time_slot_id) {
+                    return 'يتعارض هذا المقرر مع ' . ($mineSlot->course->name_ar ?? 'مقرر آخر')
+                        . ' في نفس اليوم والوقت (' . CourseSchedule::dayName((int) $slot->day) . ').';
+                }
+            }
         }
 
         return null;
